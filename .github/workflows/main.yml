@@ -1,9 +1,16 @@
-name: Мій робот
+name: CI Pipeline
 on: [push]
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Перевірка
-        run: echo "Робот працює!"
+      - name: Встановити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Встановити залежності
+        run: npm install
+      - name: Запустити тести
+        run: npm test
